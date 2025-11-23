@@ -8,14 +8,18 @@ export const getItems = async (userId) => {
   );
   const querySnapshot = await getDocs(q);
     querySnapshot.forEach((doc) => {
-    console.log(doc.id, " => ", doc.data());
-    items.push(doc.data());
+    const item = doc.data()
+    item.id = doc.id;
+    items.push(item);
   });
-  return items
+  return [...items];
 }
 
-export const addItem = async (userId, item) => {
-  await addDoc(collection(db, "users", userId, "items", "item1")), {
-    itemId: item
-  }
+export const addItem = async (userId, item) => {  
+  const docRef = await addDoc(collection(db, "users", userId, "items"), {
+    name: item.name,
+    quantity: item.quantity,
+    category: item.category,
+  });
+  console.log("created: ",docRef);
 }

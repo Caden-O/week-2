@@ -26,6 +26,8 @@ export default function Page(){
       </section>
     );
   }else{
+    console.log(user.displayName);
+    
     return(
       <section>
         <Header week={10} />

@@ -5,8 +5,6 @@ import Item from "./item.js";
 export default function ItemList({ items, onItemSelect }){  
   const [sortBy, setSortBy] = useState("name");
 
-  console.log(items);
-
   const sortedItems = [...items].sort((a, b) => {
     if (sortBy === "name") {
       if (a.name < b.name) return -1;
@@ -25,24 +23,20 @@ export default function ItemList({ items, onItemSelect }){
         <label htmlFor="button">Sort By: </label>
         <button name="button" onClick={() => setSortBy("name")} id="sortName" value="name"
         className={`p-3 m-2 rounded-lg
-        ${sortBy=="category" ? 'bg-blue-500 cursor-pointer hover:p-4 hover:m-1 hover:bg-blue-400 hover:font-semibold' : 'bg-neutral-700 text-neutral-400'}`}
+        ${sortBy=="category" ? 'bg-blue-500 cursor-pointer hover:bg-blue-400' : 'bg-neutral-700 text-neutral-400'}`}
         >Name</button>
         <button name="button" onClick={() => setSortBy("category")} id="sortCategory" value="category"
         className={`p-3 m-2 rounded-lg
-        ${sortBy=="name" ? 'bg-blue-500 cursor-pointer hover:p-4 hover:m-1 hover:bg-blue-400 hover:font-semibold' : 'bg-neutral-700 text-neutral-400'}`}
+        ${sortBy=="name" ? 'bg-blue-500 cursor-pointer hover:bg-blue-400' : 'bg-neutral-700 text-neutral-400'}`}
         >Category</button>
       </div> 
 
       <div>
         <ul>
-          {/* <Item itemName="Malk" itemCount="3" itemCategory="Dairy"></Item> */}
           {sortedItems.map((item) => { return(
             <Item itemName={item.name} itemCount={item.quantity} itemCategory={item.category} key={item.id} onSelect={() => onItemSelect(item.name)}/>
-          )
-        },
-        // console.log(`in item list: ${newItems.length}`)
-          )}
-          
+            )}
+          )} 
         </ul>
       </div>
     </section>
